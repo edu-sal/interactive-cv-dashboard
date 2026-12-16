@@ -16,8 +16,8 @@ The project is configuration-driven: `cv_data.py` acts as a structured data sour
 - `PROFILE`: headline, contact, external links
 - `EXPERIENCE`: month-level role dates and activity descriptions
 - `PROJECTS`: résumé project descriptions, a synthetic Costos demo, and optional verified links
-- `SKILLS`: Tools and Methods lists from the résumé; SQL is marked as coursework
-- `EDUCATION`: academic entries
+- `SKILLS` groups Technical skills, Tools, Methods and Interests. SQL appears in Technical skills.
+- `EDUCATION` includes coursework and a high-level summary of undergraduate research.
 
 ## Quality gates
 

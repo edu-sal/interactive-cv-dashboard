@@ -30,7 +30,7 @@ def filter_projects(tech_filter: list[str], query: str) -> list[dict]:
             continue
         if query:
             searchable = " ".join(
-                [project["name"], project["description"], project["details"], " ".join(project["tech"])]
+                [project["name"], project.get("date", ""), project["description"], project["details"], " ".join(project["tech"])]
             ).lower()
             if query not in searchable:
                 continue
@@ -170,14 +170,15 @@ def make_skill_bubble_figure(skill_rows: list[dict]) -> go.Figure:
         hovertemplate="<b>%{y}</b><br>%{text}<extra></extra>",
     ))
     fig.update_layout(height=max(360, len(skill_rows) * 26))
+    fig.update_xaxes(tickangle=-35, automargin=True)
     fig.update_yaxes(automargin=True)
-    return style_figure(fig, "Tools and methods")
+    return style_figure(fig, "Skills and interests")
 
 
 def make_project_technology_figure(projects: list[dict]) -> go.Figure:
     if not projects:
         return empty_figure("Project tools", "No projects match this filter.")
-    points = [(project["name"], tech) for project in projects for tech in project["tech"]]
+    points = [(project.get("chart_label", project["name"]), tech) for project in projects for tech in project["tech"]]
     fig = go.Figure(go.Scatter(
         x=[tech for _, tech in points], y=[name for name, _ in points],
         mode="markers", marker=dict(size=12, color="#ff7a59"),
@@ -185,7 +186,7 @@ def make_project_technology_figure(projects: list[dict]) -> go.Figure:
     ))
     fig.update_yaxes(automargin=True)
     fig.update_xaxes(tickangle=-35, automargin=True)
-    return style_figure(fig, "Tools listed for each project")
+    return style_figure(fig, "Project tools and topics")
 
 
 def make_project_cards(projects: list[dict]) -> list[html.Div]:
@@ -197,8 +198,10 @@ def make_project_cards(projects: list[dict]) -> list[html.Div]:
         children = []
         if project.get("badge"):
             children.append(html.Div(project["badge"], className="feature-badge"))
+        children.append(html.Div(project["name"], className="card-title"))
+        if project.get("date"):
+            children.append(html.Div(project["date"], className="card-meta"))
         children.extend([
-            html.Div(project["name"], className="card-title"),
             html.Div(project["description"], className="card-description"),
             html.Div(project["details"], className="card-description"),
             html.Div([html.Span(tag, className="tag") for tag in project["tech"]], className="tag-row"),
@@ -243,7 +246,14 @@ def make_education_cards() -> list[html.Div]:
                     html.Div(item["school"], className="card-description"),
                     html.Div(item.get("graduation", str(item["year"])), className="card-meta"),
                     html.Div("GPA: " + item["gpa"], className="card-meta"),
-                    html.P("Coursework: " + item.get("coursework", ""), className="card-description"),
+                    html.P(
+                        [html.Strong("Selected coursework"), " · ", item.get("coursework", "")],
+                        className="card-description",
+                    ),
+                    html.P(html.Strong(item["research_heading"]), className="card-meta")
+                    if item.get("research_heading") else None,
+                    html.Ul([html.Li(point) for point in item["research"]], className="card-description")
+                    if item.get("research") else None,
                 ],
             )
         )
@@ -272,7 +282,7 @@ def panel_visibility(selected_view: str) -> tuple[dict, dict, dict, dict]:
 
 
 all_tech = sorted({tech for project in PROJECTS for tech in project["tech"]} | {tech for role in EXPERIENCE for tech in role["tech"]})
-all_categories = ["All"] + sorted(SKILLS.keys())
+all_categories = ["All", *SKILLS]
 
 app = Dash(__name__)
 app.title = "Interactive CV Dashboard"
@@ -331,7 +341,7 @@ app.layout = html.Div(
                                     className="view-pills",
                                     labelClassName="view-pill",
                                 ),
-                                html.Label("Skill Category"),
+                                html.Label("Category"),
                                 dcc.Dropdown(
                                     id="skill-category",
                                     options=[{"label": item, "value": item} for item in all_categories],
@@ -349,7 +359,7 @@ app.layout = html.Div(
                                 dcc.Input(
                                     id="project-search",
                                     type="text",
-                                    placeholder="e.g. Costos, MovieLens, Excel",
+                                    placeholder="e.g. Costos, SQLite, FoodBridge",
                                     debounce=True,
                                 ),
                             ],
@@ -379,7 +389,7 @@ app.layout = html.Div(
                                     children=[
                                         html.H3("Work Experience"),
                                         html.Div(id="work-experience-grid", className="card-grid"),
-                                        html.H3("Research & Student Projects"),
+                                        html.H3("Project Experience"),
                                         html.Div(id="leadership-experience-grid", className="card-grid"),
                                         html.H3("Education"),
                                         html.Div(id="education-grid", className="education-grid"),
@@ -397,8 +407,12 @@ app.layout = html.Div(
                                     id="skills-panel",
                                     className="panel",
                                     children=[
+                                        html.P(
+                                            "My coursework includes machine learning, cross-validation, deep learning and neural networks. "
+                                            "At Curfimex, I used Pareto analysis and checked dashboard outputs against Excel records.",
+                                            className="card-description",
+                                        ),
                                         dcc.Graph(id="skill-bubbles", config={"displayModeBar": False}),
-                                        html.H3("Skill Tags"),
                                         html.Div(id="skill-chips", className="tag-row"),
                                     ],
                                 ),
@@ -443,9 +457,9 @@ def refresh_dashboard(category: str, tech_filter: list[str], search: str, view_m
     max_end = max(item["end_year"] for item in EXPERIENCE)
 
     kpis = [
-        card("Experience dates", f"{min_start}-{max_end}", "Internships and student projects"),
+        card("Experience dates", str(min_start) if min_start == max_end else f"{min_start}–{max_end}", "Internship and student roles"),
         card("Visible Projects", str(len(projects)), "Based on filters"),
-        card("Visible Skills", str(len(skill_rows)), "In selected category"),
+        card("Skills and interests", str(len(skill_rows)), "In selected category"),
         card("Roles", str(len(roles)), "Matching tech filter"),
     ]
 
@@ -467,7 +481,7 @@ def refresh_dashboard(category: str, tech_filter: list[str], search: str, view_m
         make_project_technology_figure(projects),
         make_project_cards(projects),
         make_experience_cards(work_roles, "No work-experience roles match this tech filter."),
-        make_experience_cards(leadership_roles, "No research or student projects match this tech filter."),
+        make_experience_cards(leadership_roles, "No student projects match this filter."),
         make_education_cards(),
         make_skill_chips(skill_rows),
         overview_style,
@@ -479,5 +493,3 @@ def refresh_dashboard(category: str, tech_filter: list[str], search: str, view_m
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-

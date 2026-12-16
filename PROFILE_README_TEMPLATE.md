@@ -1,5 +1,7 @@
 # Profile README
 
-The current profile is maintained in [edu-sal/edu-sal](https://github.com/edu-sal/edu-sal/blob/main/README.md). Use that file as the reference instead of copying an older résumé snapshot from this repository.
+The [profile README](https://github.com/edu-sal/edu-sal/blob/main/README.md) and current résumé provide the basis for this CV.
 
-It describes my B.S. in Statistics, Applied Statistics specialization, Mathematics minor, internship work, and student projects. The featured [Costos demo](https://github.com/edu-sal/costos-dashboard) uses synthetic data, and SQL is listed as current coursework.
+Use the same introduction as the interactive CV. Start the work experience section with Curfimex and the [Costos demo](https://github.com/edu-sal/costos-dashboard). Describe cost per kilogram by customer and batch. Explain how I defined reporting requirements, refined prompts for Codex, tested changes and verified the calculations against Excel. Use synthetic examples only.
+
+Describe the Jan 2027 undergraduate project as a proposal to compare inventory costs from early production against delays across three packaging schedules. Separate the proposed SQL checks from the proposed semantic search of notes. Follow it with FoodBridge and the Goldman Sachs student case. Keep the research under Education with two points about constrained optimization and the top-10 comparison against a baseline. Distinguish methods studied in class from work experience.

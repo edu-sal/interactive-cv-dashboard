@@ -1,63 +1,87 @@
-# My interactive CV
+# Eduardo Salgado-Liceaga | Interactive CV
 
-Hi, I'm Eduardo. I'm finishing my B.S. in Statistics at American University, with an Applied Statistics specialization and a Mathematics minor.
+[GitHub](https://github.com/edu-sal) · [LinkedIn](https://linkedin.com/in/edu-sal) · [Résumé (PDF)](https://github.com/edu-sal/edu-sal/blob/main/Eduardo_Salgado_Liceaga_Resume.pdf)
 
-I'm eager to put these skills to work, keep learning from the people around me, and help a team turn analysis into findings others can understand and use.
+Hi, I’m Eduardo Salgado-Liceaga. I’m a senior studying statistics at American University, specializing in applied statistics and minoring in mathematics.
 
-This is a small Dash app for browsing my experience, projects, coursework, and skills. For a quick overview or a job application, here's my **[résumé (PDF)](https://github.com/edu-sal/edu-sal/blob/main/Eduardo_Salgado_Liceaga_Resume.pdf)**. The app keeps the same experience bullets, with filters and project links to help you explore.
+I use Python, R, SQL and Excel for data analysis and visualization. I’ve designed dashboards and presented findings to project teams.
 
-My experience so far includes cleaning Excel records and making cost dashboards at Curfimex, using ABCA PDF reports for a brief market research project at FinEx, and evaluating a MovieLens recommendation model in a part-time research role. My research with Dr. Zois Boukouvalas also involved reviewing research literature and discussing experimental methods, findings, and limitations. Zois is Graduate Director of AU's MS in Data Science and MS in Artificial Intelligence programs. I also contributed to the business concept and presentation for FoodBridge and led a student team in an endowment case competition.
+In my undergraduate research, I study how bias in decision systems affects evaluation metrics and whether constrained optimization can reduce that bias while maintaining similar performance.
 
-The internship and project descriptions explain my individual contribution. I use AI as a primary coding assistant, bringing the data context and research questions, refining prompts, and reviewing the outputs. The education section lists my academic coursework and topics; the project descriptions show what I have applied.
+I’d like to connect with production planners, inventory managers, data analysts, and operations research analysts. I’m especially interested in how they spot unusual patterns in their data and decide what to produce when capacity is limited.
 
-## Academic foundations
+## Costos at Curfimex
 
-My AU coursework includes linear and numerical linear algebra, probability theory, multivariate calculus, mathematical statistics, regression, data mining, machine learning, advanced machine learning, neural networks/deep learning, database design, and SQL. Academic methods include data preprocessing, feature-engineering fundamentals, cross-validation, model evaluation, and optimization. These are areas of academic study and practice.
+From May through August 2026, I worked as a Data Science Intern at Curfimex, a leather manufacturer. I designed Costos, a Python and Dash workflow for comparing costs at Curfimex’s tanning and retanning plants. I defined the reporting requirements, refined prompts for Codex, my primary coding assistant, and tested the calculations against the original Excel records.
 
-## A project you can explore: Costos
+I compared monthly spending and cost per kilogram by customer and batch. I used Pareto analysis (80/20) to rank all recorded tanning costs, including water, electricity and chemicals. I discussed changes in chemical costs with colleagues.
 
-**[Costos](https://github.com/edu-sal/costos-dashboard)** is a public demo based on the kind of dashboard work I did during my Curfimex internship. I used Codex as the primary coding assistant, supplying context from tanning and leather-processing cost records. The smaller public demo lets you compare monthly costs, look at spending concentration, and export Excel summaries. All data and screenshots are **synthetic**.
+I still use the dashboard to prepare and deliver monthly Excel reports on utility costs for both plants. I flag partial months so colleagues can compare water, electricity and ice costs over matching periods.
 
-![Costos demo: monthly overview using synthetic data](https://raw.githubusercontent.com/edu-sal/costos-dashboard/main/assets/screenshots/overview.png)
+The [Costos demo](https://github.com/edu-sal/costos-dashboard) is an independent example with synthetic data and screenshots. It has no connection to company systems. You can filter fictional batches, review costs by customer and export Excel summaries. Each batch's weight counts once, even when the spreadsheet has several spending lines for that batch.
 
-## FoodBridge: a student team project
+![Costos monthly overview with synthetic data](https://raw.githubusercontent.com/edu-sal/costos-dashboard/main/assets/screenshots/overview.png)
 
-**[FoodBridge](https://github.com/damianleng/food-bridge)** is an AI-powered meal-planning prototype we worked on at the George Hacks x UN Reboot the Earth student hackathon. I collaborated with software engineering students on the business concept and presentation, using AI tools to help refine our ideas and explain the project. Our team placed first in the UN/FAO track.
+## Production Planning
 
-The repository shows the team's application; my contribution focused on the business and presentation side.
+**Jan 2027 · Undergraduate proposal**
 
-## Using the CV app
+I proposed an undergraduate project in the Department of Information Technology and Analytics at American University’s Kogod School of Business. When demand exceeds weekly packaging capacity, is it worth producing early and paying to hold extra inventory to prevent delays?
 
-Choose Overview, Experience, Projects, or Skills. You can filter experience and projects by tool or topic, search project descriptions, and browse the Tools, Methods, and AI-assisted problem solving lists. The charts show dates and listed tools.
+I would use SQLite to compare inventory costs and delivery delays across three packaging schedules for three products sharing one line over 50 weeks. SQL queries would flag orders outside their scheduled windows and weeks when production would exceed capacity limits. Semantic similarity search in a vector database could surface notes on similar delays.
 
-The app uses Python, Dash, and Plotly. Its profile content lives in `cv_data.py`.
+## Team projects
 
-## Run it locally
+**FoodBridge.** At George Hacks, I worked with two software engineering teammates on the product concept and pitch for an AI-assisted meal planner. I answered judges' questions about multiple users and changes in grocery prices. My teammates developed the software. Our team earned the **United Nations & FAO Problem Statement Winner** award.
+
+[FoodBridge team repository](https://github.com/damianleng/food-bridge) · [Hackathon submission](https://devpost.com/software/food-bridge-isqzu0)
+
+**Goldman Sachs Case Competition.** I led a five-person student team evaluating a fictional university's endowment options. We compared alternatives against funding constraints and presented our recommendation to judges.
+
+## Education
+
+B.S. in Statistics, American University · Expected May 2027 · GPA 3.91
+
+**Selected coursework** · Introduction to Data Mining, Advanced Machine Learning, Neural Networks and Deep Learning, Database and AI, Numerical Linear Algebra, Introduction to Mathematical Statistics and Introduction to Stochastic Processes.
+
+**Undergraduate Research Assistant (Summer 2026) and Independent Research · May 2026–Present**
+
+- I formulated a constrained optimization problem to study how to reduce popularity bias in movie recommendations while preserving ranking quality.
+- I selected hyperparameters on validation data, then compared the top-10 rankings with the baseline on a separate test set.
+
+## Skills
+
+- **Technical skills** · Python, R, SQL, machine learning, deep learning, neural networks, database design
+- **Tools** · VS Code, Excel, Jupyter, Git, GitHub, SQLite, pandas, NumPy, PyTorch, Dash, Plotly, Matplotlib, Codex
+- **Methods** · Data cleaning, data preprocessing, feature engineering, data mining, visualization, exploratory data analysis (EDA), statistical analysis, Pareto analysis (80/20), supervised learning, unsupervised learning, semi-supervised learning, clustering, dimensionality reduction, cross-validation, model evaluation metrics, constrained optimization, prompt engineering, chain-of-thought prompting, output verification, Generative AI (GANs and VAEs)
+- **Interests** · Production systems, inventory management, constrained optimization, anomaly detection
+
+## Using the app
+
+Choose **Overview**, **Experience**, **Projects** or **Skills**. Filter by tool, search project descriptions or choose **Technical skills**, **Tools**, **Methods** or **Interests**. Try searching for `synthetic` to find the Costos demo. Chart counts show how often tools or topics appear in this CV. They do not measure proficiency.
+
+The app reads the profile entries in [cv_data.py](cv_data.py). [app.py](app.py) handles filtering and builds the Dash interface and Plotly charts. I used AI coding assistance to develop the app. It contains portfolio descriptions and links, with no private company datasets.
+
+## Run locally
 
 ```bash
 git clone https://github.com/edu-sal/interactive-cv-dashboard.git
 cd interactive-cv-dashboard
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:8050`. If that port is busy:
+Open [the local CV](http://127.0.0.1:8050). If the Costos demo is already running on that port, start the CV on [port 8051](http://127.0.0.1:8051) instead.
 
 ```bash
 python -c "from app import app; app.run(debug=True, port=8051)"
 ```
 
-## Links
+To check the profile data, filters and dashboard rendering, run these commands in the same environment.
 
-- [GitHub profile](https://github.com/edu-sal)
-- [Costos Dashboard Demo](https://github.com/edu-sal/costos-dashboard)
-- [FoodBridge team repository](https://github.com/damianleng/food-bridge)
-- [FoodBridge hackathon submission](https://devpost.com/software/food-bridge-isqzu0)
-- [LinkedIn](https://linkedin.com/in/edu-sal)
-
-This repository contains portfolio content and app code. Private company datasets are not included.
-
-
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest tests/test_cv_data_contract.py tests/test_dashboard.py
+```
