@@ -52,7 +52,7 @@ B.S. in Statistics, American University · Expected May 2027 · GPA 3.91
 ## Skills
 
 - **Technical skills** · Python, R, SQL, machine learning, deep learning, neural networks, database design
-- **Tools** · VS Code, Excel, Jupyter, Git, GitHub, SQLite, pandas, NumPy, PyTorch, Dash, Plotly, Matplotlib, Codex
+- **Tools** · VS Code, Excel, Jupyter, Git, GitHub, SQLite, pandas, NumPy, scikit-learn, PyTorch, Dash, Plotly, Matplotlib, Codex
 - **Methods** · Data cleaning, data preprocessing, feature engineering, data mining, visualization, exploratory data analysis (EDA), statistical analysis, Pareto analysis (80/20), supervised learning, unsupervised learning, semi-supervised learning, clustering, dimensionality reduction, cross-validation, model evaluation metrics, constrained optimization, prompt engineering, chain-of-thought prompting, output verification, Generative AI (GANs and VAEs)
 - **Interests** · Production systems, inventory management, constrained optimization, anomaly detection
 

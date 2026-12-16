@@ -31,7 +31,7 @@ def test_skills_and_interests_are_distinct():
     ]
     assert SKILLS["Tools"] == [
         "VS Code", "Excel", "Jupyter", "Git", "GitHub", "SQLite", "pandas",
-        "NumPy", "PyTorch", "Dash", "Plotly", "Matplotlib", "Codex",
+        "NumPy", "scikit-learn", "PyTorch", "Dash", "Plotly", "Matplotlib", "Codex",
     ]
     assert SKILLS["Methods"] == [
         "Data cleaning", "data preprocessing", "feature engineering", "data mining", "visualization",
