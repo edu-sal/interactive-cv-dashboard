@@ -28,10 +28,10 @@ def test_search_and_skill_context_filters():
     first = tools.index("SQLite")
     assert tools[first:first + 6] == ["SQLite", "DB Browser for SQLite", "pandas", "NumPy", "scikit-learn", "PyTorch"]
     assert [row["name"] for row in filter_projects(["SQLite"], "capacity")] == [
-        "Production Planning"
+        "AI Project in Production Planning"
     ]
     assert [row["name"] for row in filter_projects([], "semantic similarity")] == [
-        "Production Planning"
+        "AI Project in Production Planning"
     ]
     assert {"category": "Tools", "skill": "GitHub"} in flatten_skills("Tools")
     assert [row["name"] for row in filter_projects(["Product concept"], "meal")] == ["FoodBridge"]
@@ -64,7 +64,7 @@ def test_callback_and_dash_endpoints_render_without_scores():
     assert 'popularity bias' in education and 'Selected coursework' in education
     assert "Numerical Linear Algebra" in education and "Introduction to Stochastic Processes" in education
     assert "Undergraduate Research Assistant" in education and "separate test set" in education
-    assert "I use Python, R, SQL and Excel for data analysis and visualization." in layout.get_data(as_text=True)
+    assert "I use Python to analyze data and build dashboards." in layout.get_data(as_text=True)
     assert "bias in decision systems" in layout.get_data(as_text=True)
     assert "production planners, inventory managers, data analysts, and operations research analysts" in layout.get_data(as_text=True)
     assert "My coursework includes machine learning, cross-validation, deep learning and neural networks" in layout.get_data(as_text=True)
@@ -81,7 +81,7 @@ def test_projects_without_links_render_without_fabricated_anchors():
         assert all(getattr(child, "href", None) is None for child in card.children)
     proposal = str(make_project_cards([PROJECTS[1]]))
     assert "three packaging schedules" in proposal and "Jan 2027" in proposal
-    assert [item["name"] for item in filter_projects([], "Jan 2027")] == ["Production Planning"]
+    assert [item["name"] for item in filter_projects([], "Jan 2027")] == ["AI Project in Production Planning"]
 
 
 def test_empty_filters_and_award_removal_keep_callback_outputs_valid():

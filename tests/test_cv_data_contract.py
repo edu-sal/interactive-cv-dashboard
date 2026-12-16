@@ -10,7 +10,7 @@ def test_cv_data_satisfies_the_renderer_contract():
 
 def test_public_project_cards_and_links():
     assert [item["name"] for item in PROJECTS] == [
-        "Costos Dashboard Demo", "Production Planning",
+        "Costos Dashboard Demo", "AI Project in Production Planning",
         "FoodBridge", "Goldman Sachs Case Competition",
     ]
     assert {item["name"]: item["link"] for item in PROJECTS if "link" in item} == {
@@ -49,8 +49,10 @@ def test_introduction_describes_education_experience_and_people_to_connect_with(
     summary = PROFILE["summary"]
     assert summary.startswith("Hi, I’m Eduardo Salgado-Liceaga.")
     assert "specializing in applied statistics and minoring in mathematics" in summary
-    assert "I use Python, R, SQL and Excel for data analysis and visualization." in summary
-    assert "presented findings to project teams" in summary
+    assert "Python, Machine Learning & AI" in PROFILE["headline"]
+    assert "I use Python to analyze data and build dashboards." in summary
+    assert "I’ve worked with machine learning and deep learning models." in summary
+    assert "When I use AI to help write code, I check the results against the data I’m given." in summary
     assert "In my undergraduate research, I study how bias in decision systems affects evaluation metrics" in summary
     assert "whether constrained optimization can reduce that bias while maintaining similar performance" in summary
     assert "movie" not in summary.lower()
@@ -82,7 +84,7 @@ def test_experience_matches_dates_and_section_order():
     assert EXPERIENCE[0]["end_month"] == "2026-08"
 
 
-def test_internship_work_and_follow_up_are_distinct():
+def test_internship_includes_python_analysis_of_supplied_files():
     costs = " ".join(EXPERIENCE[0]["highlights"])
     assert len(EXPERIENCE[0]["highlights"]) == 5
     assert "Designed Costos, a Python and Dash dashboard" in costs
@@ -90,7 +92,8 @@ def test_internship_work_and_follow_up_are_distinct():
     assert "cost per kilogram across production batches" in costs
     assert "Verified dashboard calculations" in costs and "refined prompts for Codex" in costs
     assert "Pareto (80/20) charts in Plotly" in costs and "presented findings" in costs
-    assert "monthly Excel reports as a follow-up to the internship" in costs
+    assert "Use Python to analyze monthly costs from Excel files the team provides" in costs
+    assert "flag incomplete reporting periods" in costs
     assert "fictional batch" in PROJECTS[0]["description"]
     assert "no connection to company systems" in PROJECTS[0]["details"]
     assert "synthetic data" in PROJECTS[0]["details"]
@@ -138,7 +141,7 @@ def test_degree_and_selected_coursework():
 
 def test_academic_work_stays_in_education():
     heading = EDUCATION[0]["research_heading"]
-    assert heading == "Undergraduate Research Assistant (Summer 2026) and Independent Research · May 2026–Present"
+    assert heading == "Undergraduate Research Assistant · May 2026–Present"
     points = EDUCATION[0]["research"]
     assert len(points) == 2
     assert "constrained optimization" in points[0] and "popularity bias" in points[0]

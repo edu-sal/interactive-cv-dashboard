@@ -4,7 +4,7 @@
 
 Hi, I’m Eduardo Salgado-Liceaga. I’m a senior studying statistics at American University, specializing in applied statistics and minoring in mathematics.
 
-I use Python, R, SQL and Excel for data analysis and visualization. I’ve designed dashboards and presented findings to project teams.
+I use Python to analyze data and build dashboards. I’ve worked with machine learning and deep learning models. When I use AI to help write code, I check the results against the data I’m given.
 
 In my undergraduate research, I study how bias in decision systems affects evaluation metrics and whether constrained optimization can reduce that bias while maintaining similar performance.
 
@@ -18,7 +18,7 @@ I’d like to connect with production planners, inventory managers, data analyst
 - Compared total spending and cost per kilogram across production batches.
 - Verified dashboard calculations and refined prompts for Codex, the primary coding assistant.
 - Analyzed manufacturing costs with Pareto (80/20) charts in Plotly and presented findings to stakeholders.
-- Prepare and deliver monthly Excel reports as a follow-up to the internship.
+- Use Python to analyze monthly costs from Excel files the team provides and flag incomplete reporting periods.
 
 ### Try the synthetic demo
 
@@ -26,7 +26,7 @@ The [Costos demo](https://github.com/edu-sal/costos-dashboard) uses only synthet
 
 ![Costos monthly overview with synthetic data](https://raw.githubusercontent.com/edu-sal/costos-dashboard/main/assets/screenshots/overview.png)
 
-## Production Planning
+## AI Project in Production Planning
 
 **Jan 2027 · Undergraduate proposal**
 
@@ -48,7 +48,7 @@ B.S. in Statistics, American University · Expected May 2027 · GPA 3.91
 
 **Selected coursework** · Introduction to Data Mining, Advanced Machine Learning, Neural Networks and Deep Learning, Database and AI, Numerical Linear Algebra, Introduction to Mathematical Statistics and Introduction to Stochastic Processes.
 
-**Undergraduate Research Assistant (Summer 2026) and Independent Research · May 2026–Present**
+**Undergraduate Research Assistant · May 2026–Present**
 
 - I formulated a constrained optimization problem to study how to reduce popularity bias in movie recommendations while preserving ranking quality.
 - I selected hyperparameters on validation data, then compared the top-10 rankings with the baseline on a separate test set.
