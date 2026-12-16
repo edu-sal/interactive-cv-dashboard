@@ -38,16 +38,11 @@ EXPERIENCE = [
         "date_range": "May 2026 - Aug 2026",
         "section": "work",
         "highlights": [
-            "Designed Costos, a Python and Dash workflow for comparing leather manufacturing costs at "
-            "Curfimex’s tanning and retanning plants. I compared monthly spending, cost per kilogram by "
-            "customer and batch, variable costs and allocated fixed costs.",
-            "Defined reporting requirements and refined prompts for Codex, my primary coding assistant. "
-            "I tested dashboard changes and verified the calculations against the original Excel records.",
-            "Used Pareto analysis (80/20) to rank all recorded tanning costs, including water, electricity "
-            "and chemicals. I discussed changes in chemical costs with colleagues.",
-            "After the internship, I continued preparing monthly utility reports for both plants. I use "
-            "the Python dashboard to generate Excel reports and flag partial months so colleagues can "
-            "compare water, electricity and ice costs over matching periods.",
+            "Designed Costos, a Python and Dash dashboard for comparing monthly manufacturing costs.",
+            "Compared total spending and cost per kilogram across production batches.",
+            "Verified dashboard calculations and refined prompts for Codex, the primary coding assistant.",
+            "Analyzed manufacturing costs with Pareto (80/20) charts in Plotly and presented findings to stakeholders.",
+            "Prepare and deliver monthly Excel reports as a follow-up to the internship.",
         ],
         "tech": ["Python", "Excel", "Dash", "Plotly", "Codex", "Cost reporting", "Pareto analysis"],
     },
@@ -94,13 +89,13 @@ PROJECTS = [
         "chart_label": "Costos",
         "badge": "Synthetic data demo",
         "description": (
-            "How do monthly spending and cost per kilogram vary by customer and batch? "
-            "Filter the dashboard, compare material costs and export the selected records to Excel."
+            "Choose a fictional batch in the synthetic demo. Compare costs per kilogram and "
+            "export the results to Excel."
         ),
         "details": (
-            "I used Codex as my primary coding assistant for this standalone demo. It uses synthetic data "
-            "and has no connection to company systems. It counts each batch's weight once and highlights "
-            "the materials that together account for at least 80% of spending."
+            "I used Codex as my primary coding assistant for this standalone demo. It uses only synthetic data "
+            "and has no connection to company systems. The calculation counts each fictional batch’s weight "
+            "once, even when its expenses span several rows."
         ),
         "tech": ["Python", "Excel", "Dash", "Plotly", "Codex", "Cost reporting", "Pareto analysis"],
         "link": "https://github.com/edu-sal/costos-dashboard",
@@ -155,7 +150,7 @@ SKILLS = {
         "Python", "R", "SQL", "machine learning", "deep learning", "neural networks", "database design",
     ],
     "Tools": [
-        "VS Code", "Excel", "Jupyter", "Git", "GitHub", "SQLite", "pandas",
+        "VS Code", "Excel", "Jupyter", "Git", "GitHub", "SQLite", "DB Browser for SQLite", "pandas",
         "NumPy", "scikit-learn", "PyTorch", "Dash", "Plotly", "Matplotlib", "Codex",
     ],
     "Methods": [

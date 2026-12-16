@@ -30,7 +30,7 @@ def test_skills_and_interests_are_distinct():
         "Python", "R", "SQL", "machine learning", "deep learning", "neural networks", "database design",
     ]
     assert SKILLS["Tools"] == [
-        "VS Code", "Excel", "Jupyter", "Git", "GitHub", "SQLite", "pandas",
+        "VS Code", "Excel", "Jupyter", "Git", "GitHub", "SQLite", "DB Browser for SQLite", "pandas",
         "NumPy", "scikit-learn", "PyTorch", "Dash", "Plotly", "Matplotlib", "Codex",
     ]
     assert SKILLS["Methods"] == [
@@ -84,13 +84,14 @@ def test_experience_matches_dates_and_section_order():
 
 def test_internship_work_and_follow_up_are_distinct():
     costs = " ".join(EXPERIENCE[0]["highlights"])
-    assert "tanning and retanning plants" in costs and "leather manufacturing" in costs
-    assert "Codex" in costs and "original Excel records" in costs
-    assert "cost per kilogram by customer and batch" in costs
-    assert "Pareto analysis (80/20)" in costs and "water, electricity and chemicals" in costs
-    assert "changes in chemical costs" in costs
-    assert "After the internship" in costs and "monthly utility reports" in costs
-    assert "all recorded tanning costs" in costs and "partial months" in costs
+    assert len(EXPERIENCE[0]["highlights"]) == 5
+    assert "Designed Costos, a Python and Dash dashboard" in costs
+    assert "monthly manufacturing costs" in costs
+    assert "cost per kilogram across production batches" in costs
+    assert "Verified dashboard calculations" in costs and "refined prompts for Codex" in costs
+    assert "Pareto (80/20) charts in Plotly" in costs and "presented findings" in costs
+    assert "monthly Excel reports as a follow-up to the internship" in costs
+    assert "fictional batch" in PROJECTS[0]["description"]
     assert "no connection to company systems" in PROJECTS[0]["details"]
     assert "synthetic data" in PROJECTS[0]["details"]
     assert "Dash" in PROJECTS[0]["tech"]

@@ -12,13 +12,17 @@ I’d like to connect with production planners, inventory managers, data analyst
 
 ## Costos at Curfimex
 
-From May through August 2026, I worked as a Data Science Intern at Curfimex, a leather manufacturer. I designed Costos, a Python and Dash workflow for comparing costs at Curfimex’s tanning and retanning plants. I defined the reporting requirements, refined prompts for Codex, my primary coding assistant, and tested the calculations against the original Excel records.
+**Data Science Intern · May 2026 – Aug 2026**
 
-I compared monthly spending and cost per kilogram by customer and batch. I used Pareto analysis (80/20) to rank all recorded tanning costs, including water, electricity and chemicals. I discussed changes in chemical costs with colleagues.
+- Designed Costos, a Python and Dash dashboard for comparing monthly manufacturing costs.
+- Compared total spending and cost per kilogram across production batches.
+- Verified dashboard calculations and refined prompts for Codex, the primary coding assistant.
+- Analyzed manufacturing costs with Pareto (80/20) charts in Plotly and presented findings to stakeholders.
+- Prepare and deliver monthly Excel reports as a follow-up to the internship.
 
-I still use the dashboard to prepare and deliver monthly Excel reports on utility costs for both plants. I flag partial months so colleagues can compare water, electricity and ice costs over matching periods.
+### Try the synthetic demo
 
-The [Costos demo](https://github.com/edu-sal/costos-dashboard) is an independent example with synthetic data and screenshots. It has no connection to company systems. You can filter fictional batches, review costs by customer and export Excel summaries. Each batch's weight counts once, even when the spreadsheet has several spending lines for that batch.
+The [Costos demo](https://github.com/edu-sal/costos-dashboard) uses only synthetic data and has no connection to company systems. Pick a fictional batch, export its expenses to Excel and check the cost per kilogram. The calculation counts the batch’s weight once, even when its expenses span several rows.
 
 ![Costos monthly overview with synthetic data](https://raw.githubusercontent.com/edu-sal/costos-dashboard/main/assets/screenshots/overview.png)
 
@@ -52,7 +56,7 @@ B.S. in Statistics, American University · Expected May 2027 · GPA 3.91
 ## Skills
 
 - **Technical skills** · Python, R, SQL, machine learning, deep learning, neural networks, database design
-- **Tools** · VS Code, Excel, Jupyter, Git, GitHub, SQLite, pandas, NumPy, scikit-learn, PyTorch, Dash, Plotly, Matplotlib, Codex
+- **Tools** · VS Code, Excel, Jupyter, Git, GitHub, SQLite, DB Browser for SQLite, pandas, NumPy, scikit-learn, PyTorch, Dash, Plotly, Matplotlib, Codex
 - **Methods** · Data cleaning, data preprocessing, feature engineering, data mining, visualization, exploratory data analysis (EDA), statistical analysis, Pareto analysis (80/20), supervised learning, unsupervised learning, semi-supervised learning, clustering, dimensionality reduction, cross-validation, model evaluation metrics, constrained optimization, prompt engineering, chain-of-thought prompting, output verification, Generative AI (GANs and VAEs)
 - **Interests** · Production systems, inventory management, constrained optimization, anomaly detection
 

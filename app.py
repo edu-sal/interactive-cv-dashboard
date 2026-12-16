@@ -409,7 +409,7 @@ app.layout = html.Div(
                                     children=[
                                         html.P(
                                             "My coursework includes machine learning, cross-validation, deep learning and neural networks. "
-                                            "At Curfimex, I used Pareto analysis and checked dashboard outputs against Excel records.",
+                                            "I used Pareto analysis and Plotly to present manufacturing costs during my internship.",
                                             className="card-description",
                                         ),
                                         dcc.Graph(id="skill-bubbles", config={"displayModeBar": False}),

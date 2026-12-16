@@ -24,7 +24,9 @@ def test_month_timeline_does_not_expand_internship_to_a_full_year():
 
 def test_search_and_skill_context_filters():
     assert [row['name'] for row in filter_projects(['Dash'], 'synthetic')] == ['Costos Dashboard Demo']
-    assert {'category': 'Tools', 'skill': 'SQLite'} in flatten_skills('Tools')
+    tools = [row["skill"] for row in flatten_skills("Tools")]
+    first = tools.index("SQLite")
+    assert tools[first:first + 6] == ["SQLite", "DB Browser for SQLite", "pandas", "NumPy", "scikit-learn", "PyTorch"]
     assert [row["name"] for row in filter_projects(["SQLite"], "capacity")] == [
         "Production Planning"
     ]
